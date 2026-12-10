@@ -19,22 +19,21 @@ public class Sudoku {
 
     @Override
     public String toString() {
-        String output;
-        output = "|-----------------------|\n";
+        StringBuilder output = new StringBuilder("|-----------------------|\n");
         for (int row = 0; row < 9; row++) {
-            output += "| ";
+            output.append("| ");
             for (int col = 0; col < 9; col++) {
-                output += this.board[row][col] + " ";
+                output.append(this.board[row][col]).append(" ");
                 if (col % 3 == 2) {
-                    output += "| ";
+                    output.append("| ");
                 }
             }
-            output += "\n";
+            output.append("\n");
             if (row % 3 == 2) {
-                output += "|-----------------------|\n";
+                output.append("|-----------------------|\n");
             }
         }
-        return output;
+        return output.toString();
     }
 
     private int[] findFirstFreePlace() {
